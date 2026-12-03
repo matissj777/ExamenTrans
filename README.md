@@ -1,2 +1,2 @@
-# ExamenTrans
-Se trabajara en este repositorio para la evaluacion final de Desarrollo Fullstack
+# Primera parte de la prueba 3.
+Se trabajara en este repositorio para Desarrollo Fullstack
