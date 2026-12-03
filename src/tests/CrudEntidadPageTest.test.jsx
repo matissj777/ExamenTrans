@@ -47,7 +47,7 @@ describe('CrudEntidadPage', () => {
       expect(screen.getByLabelText(/tel[eé]fono/i)).toBeInTheDocument();
     });
 
-    it('campos escriben y boton "guardar" y gatilla evento', async () => {
+    it('campos escriben y boton "guardar" gatilla evento', async () => {
       const user = userEvent.setup();
       sucursalService.listar
         .mockResolvedValueOnce([])
