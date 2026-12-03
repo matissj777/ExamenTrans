@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+  import { useCallback, useEffect, useState } from 'react';
 import { Badge, Button, Card, Col, Form, Row, Spinner, Table } from 'react-bootstrap';
 import { sucursalService, vehiculoService } from '../api/entidadService';
 import AlertaError from '../components/AlertaError';

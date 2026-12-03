@@ -94,13 +94,13 @@ describe('ArriendosPage', () => {
       vehiculo: { id: 8 },
     });
     expect(await screen.findByText('ACTIVO')).toBeInTheDocument();
-    expect(await screen.findByRole('option', { name: /ARRENDADO/ })).toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: /ARRENDADO/ })).not.toBeInTheDocument();
+    expect(screen.getByText('No hay vehículos disponibles para arrendar.')).toBeInTheDocument();
   });
 
-  it('muestra la alerta HTTP 400 cuando se intenta arrendar un vehículo ocupado', async () => {
+  it('muestra el error HTTP del backend si el vehículo deja de estar disponible', async () => {
     const user = userEvent.setup();
-    const ocupado = { ...vehiculo, estado: 'ARRENDADO' };
-    vehiculoService.listar.mockResolvedValueOnce([ocupado]);
+    vehiculoService.listar.mockResolvedValueOnce([vehiculo]);
     arriendoService.crear.mockRejectedValueOnce(
       new Error('El vehículo con patente SX-KL-42 no está disponible (HTTP 400)'),
     );
@@ -114,5 +114,24 @@ describe('ArriendosPage', () => {
     await user.click(screen.getByRole('button', { name: 'Crear arriendo' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent('no está disponible (HTTP 400)');
+  });
+
+  it('rechaza una fecha de devolución anterior a la fecha de retiro', async () => {
+    const user = userEvent.setup();
+
+    render(<ArriendosPage />);
+
+    await screen.findByRole('option', { name: 'Diego Arancibia' });
+    await user.selectOptions(screen.getByLabelText('Cliente'), '7');
+    await user.selectOptions(screen.getByLabelText('Vehículo'), '8');
+    await user.type(screen.getByLabelText('Días de arriendo'), '3');
+    await user.type(screen.getByLabelText('Fecha de retiro'), '2026-12-10');
+    await user.type(screen.getByLabelText('Fecha de devolución'), '2026-12-09');
+    await user.click(screen.getByRole('button', { name: 'Crear arriendo' }));
+
+    expect(arriendoService.crear).not.toHaveBeenCalled();
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'La fecha de devolución no puede ser anterior a la fecha de retiro.',
+    );
   });
 });

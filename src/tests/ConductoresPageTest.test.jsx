@@ -10,6 +10,7 @@ const mockClienteService = vi.hoisted(() => ({
 }));
 
 vi.mock('../api/entidadService', () => ({
+    clienteService: mockClienteService,
     crearServicioCrud: vi.fn(() => mockClienteService),
 }));
 

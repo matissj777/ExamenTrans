@@ -25,6 +25,9 @@ export default function ArriendosPage() {
   const [cargando, setCargando] = useState(true);
   const [procesando, setProcesando] = useState(false);
   const [error, setError] = useState('');
+  const vehiculosDisponibles = vehiculos.filter(
+    (vehiculo) => vehiculo.estado?.toUpperCase() === 'DISPONIBLE',
+  );
 
   const cargarDatos = useCallback(async () => {
     try {
@@ -57,6 +60,13 @@ export default function ArriendosPage() {
   async function crearArriendo(evento) {
     evento.preventDefault();
     setError('');
+    if (
+      formulario.fechaInicio && formulario.fechaFin
+      && formulario.fechaFin < formulario.fechaInicio
+    ) {
+      setError('La fecha de devolución no puede ser anterior a la fecha de retiro.');
+      return;
+    }
     setProcesando(true);
     try {
       const payload = {
@@ -87,7 +97,9 @@ export default function ArriendosPage() {
             <Card.Header as="h3" className="h5">Nuevo contrato</Card.Header>
             <Card.Body>
               <Form onSubmit={crearArriendo}>
-                <fieldset disabled={procesando || cargando || clientes.length === 0 || vehiculos.length === 0}>
+                <fieldset disabled={
+                  procesando || cargando || clientes.length === 0 || vehiculosDisponibles.length === 0
+                }>
                   <Form.Group controlId="clienteId" className="mb-3">
                     <Form.Label>Cliente</Form.Label>
                     <Form.Select name="clienteId" value={formulario.clienteId} onChange={cambiarCampo} required>
@@ -101,14 +113,14 @@ export default function ArriendosPage() {
                     <Form.Label>Vehículo</Form.Label>
                     <Form.Select name="vehiculoId" value={formulario.vehiculoId} onChange={cambiarCampo} required>
                       <option value="">Selecciona un vehículo</option>
-                      {vehiculos.map((vehiculo) => (
+                      {vehiculosDisponibles.map((vehiculo) => (
                         <option key={vehiculo.id} value={vehiculo.id}>
-                          {vehiculo.patente} — {vehiculo.marca} {vehiculo.modelo} ({vehiculo.estado})
+                          {vehiculo.patente} — {vehiculo.marca} {vehiculo.modelo}
                         </option>
                       ))}
                     </Form.Select>
                     <Form.Text className="text-muted">
-                      El servidor rechazará con HTTP 400 los vehículos que ya estén arrendados.
+                      Solo se muestran vehículos disponibles; el servidor confirma la disponibilidad al guardar.
                     </Form.Text>
                   </Form.Group>
                   <Form.Group controlId="diasArriendo" className="mb-3">
@@ -145,10 +157,13 @@ export default function ArriendosPage() {
                     Crear arriendo
                   </Button>
                 </fieldset>
-                {!cargando && (clientes.length === 0 || vehiculos.length === 0) && (
+                {!cargando && clientes.length === 0 && (
                   <p className="text-muted mt-2 mb-0">
-                    Registra al menos un conductor y un vehículo antes de crear contratos.
+                    Registra al menos un conductor antes de crear contratos.
                   </p>
+                )}
+                {!cargando && clientes.length > 0 && vehiculosDisponibles.length === 0 && (
+                  <p className="text-muted mt-2 mb-0">No hay vehículos disponibles para arrendar.</p>
                 )}
               </Form>
             </Card.Body>

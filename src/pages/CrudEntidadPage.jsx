@@ -6,6 +6,7 @@ import AlertaError from '../components/AlertaError';
 export default function CrudEntidadPage() {
   const [items, setItems] = useState([]);
   const [cargando, setCargando] = useState(true);
+  const [procesando, setProcesando] = useState(false);
   const [error, setError] = useState('');
   const [formulario, setFormulario] = useState({
     nombre: '',
@@ -31,29 +32,44 @@ export default function CrudEntidadPage() {
     cargarDatos();
   }, []);
 
-  const handleChange = (e) => {
-    setFormulario({ ...formulario, [e.target.name]: e.target.value });
+  const handleChange = (evento) => {
+    const { name, value } = evento.target;
+    setFormulario((actual) => ({ ...actual, [name]: value }));
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async (evento) => {
+    evento.preventDefault();
+    const datos = Object.fromEntries(
+      Object.entries(formulario).map(([campo, valor]) => [campo, valor.trim()]),
+    );
+    if (Object.values(datos).some((valor) => !valor)) {
+      setError('Completa todos los campos de la sucursal.');
+      return;
+    }
+
+    setProcesando(true);
     try {
       setError('');
-      await sucursalService.crear(formulario);
+      await sucursalService.crear(datos);
       setFormulario({ nombre: '', ciudad: '', direccion: '', telefono: '' });
       await cargarDatos();
     } catch (err) {
       setError(err.message);
+    } finally {
+      setProcesando(false);
     }
   };
 
   const handleEliminar = async (id) => {
+    setProcesando(true);
     try {
       setError('');
       await sucursalService.eliminar(id);
       await cargarDatos();
     } catch (err) {
       setError(err.message);
+    } finally {
+      setProcesando(false);
     }
   };
 
@@ -68,6 +84,7 @@ export default function CrudEntidadPage() {
             <Card.Header as="h5">Nueva Sucursal</Card.Header>
             <Card.Body>
               <Form onSubmit={handleSubmit}>
+                <fieldset disabled={procesando || cargando}>
                 <Form.Group className="mb-2">
                   <Form.Label htmlFor="nombre">Nombre</Form.Label>
                   <Form.Control
@@ -76,6 +93,7 @@ export default function CrudEntidadPage() {
                     value={formulario.nombre}
                     onChange={handleChange}
                     placeholder="Ej: Sucursal Centro"
+                    required
                   />
                 </Form.Group>
 
@@ -87,6 +105,7 @@ export default function CrudEntidadPage() {
                     value={formulario.ciudad}
                     onChange={handleChange}
                     placeholder="Ej: Santiago"
+                    required
                   />
                 </Form.Group>
 
@@ -98,6 +117,7 @@ export default function CrudEntidadPage() {
                     value={formulario.direccion}
                     onChange={handleChange}
                     placeholder="Ej: Av. Principal 123"
+                    required
                   />
                 </Form.Group>
 
@@ -109,12 +129,14 @@ export default function CrudEntidadPage() {
                     value={formulario.telefono}
                     onChange={handleChange}
                     placeholder="Ej: +56912345678"
+                    required
                   />
                 </Form.Group>
 
                 <Button type="submit" variant="success" className="w-100">
                   Guardar Registro
                 </Button>
+                </fieldset>
               </Form>
             </Card.Body>
           </Card>
@@ -126,8 +148,12 @@ export default function CrudEntidadPage() {
             <Card.Body>
               {cargando ? (
                 <div className="text-center py-4">
-                  <Spinner animation="border" role="status" />
+                  <Spinner animation="border" role="status" aria-label="Cargando sucursales" />
                 </div>
+              ) : error ? (
+                <Button variant="outline-primary" onClick={cargarDatos} disabled={procesando}>
+                  Reintentar carga
+                </Button>
               ) : (
                 <Table striped bordered hover responsive>
                   <thead>
@@ -157,6 +183,7 @@ export default function CrudEntidadPage() {
                             <Button
                               variant="outline-danger"
                               size="sm"
+                              disabled={procesando}
                               onClick={() => handleEliminar(item.id)}
                             >
                               Eliminar

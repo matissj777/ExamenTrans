@@ -40,7 +40,7 @@ El proyecto incluye navegación SPA, servicios Axios centralizados, formularios 
    ```powershell
    npm.cmd ci
    ```
-2. **Iniciar primero el backend** `spring-andes-drive` y confirmar que Swagger responde en `http://localhost:8082/swagger-ui/index.html`.
+2. **Iniciar primero el backend** `spring-andes-drive` en el puerto `8082` y verificar que responde. En desarrollo, Vite reenvía las solicitudes `/api` a ese servidor.
 3. **Levantar el frontend** (`http://localhost:5173`):
    ```powershell
    npm.cmd run dev
@@ -56,7 +56,7 @@ En PowerShell, usa `npm.cmd` si la política de ejecución bloquea el comando `n
 
 ## 4. Casos de uso implementados
 
-La URL base se configura en `src/api/axiosConfig.js` y apunta a `http://localhost:8082/api/v1`.
+La URL base se configura mediante `VITE_API_BASE_URL` (por defecto, `/api/v1`). El servidor de desarrollo reenvía `/api` al backend configurado en `VITE_API_PROXY_TARGET` (por defecto, `http://localhost:8082`). Para usar otro puerto o servidor, crea `.env` a partir de `.env.example`, cambia esos valores y reinicia Vite. Si el backend está en otro origen en producción, configura `VITE_API_BASE_URL` con la URL completa de su API.
 
 | Caso | Ruta de la aplicación | Operaciones |
 | :--- | :--- | :--- |
@@ -76,9 +76,12 @@ Los formularios envían las relaciones como objetos anidados que contienen el id
 
 Al crear un arriendo, el backend marca el vehículo como `ARRENDADO` y calcula el total a partir de `diasArriendo` y la tarifa diaria. Si el vehículo ya está ocupado, la API responde HTTP 400 y la interfaz muestra el mensaje de error.
 
+Los datos de sucursales, conductores, vehículos y arriendos se leen desde la base de datos del backend; este frontend no incluye registros de demostración ni los guarda localmente. Si un `GET` responde `200` con `[]`, la API está disponible pero esa base de datos no contiene registros. Crea primero una sucursal y un conductor, después un vehículo disponible y finalmente un arriendo.
+
 ### Estructura principal
 
 * `src/api/`: configuración de Axios y servicios REST.
+* `.env.example`: valores de ejemplo para configurar la URL de API y el proxy local.
 * `src/components/`: navegación y alertas compartidas.
 * `src/pages/`: inicio y las cuatro vistas funcionales.
 * `src/tests/`: pruebas de sucursales, conductores, vehículos y arriendos con `vi.mock()`.
