@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Button, Card, Col, Form, Row, Table } from 'react-bootstrap';
-import { crearServicioCrud } from '../api/entidadService';
+import { clienteService } from '../api/entidadService';
 import AlertaError from '../components/AlertaError';
 
-const clienteService = crearServicioCrud('clientes');
 const formularioVacio = { nombreCompleto: '', licenciaConducir: '', email: '', telefono: '' };
 const campos = [
   { nombre: 'nombreCompleto', etiqueta: 'Nombre completo', ejemplo: 'Ej: Ana Pérez', autoComplete: 'name' },
