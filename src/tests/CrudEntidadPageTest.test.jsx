@@ -38,13 +38,19 @@ describe('CrudEntidadPage', () => {
   });
 
   describe('Nueva Sucursal', () => {
-    it('renderiza campos nombre, ciudad, direccion y telefono', () => {
+    it('renderiza campos nombre, ciudad, direccion y telefono', async () => {
+      sucursalService.listar.mockResolvedValueOnce([]);
+
       render(<CrudEntidadPage />);
 
-      expect(screen.getByLabelText(/nombre/i)).toBeInTheDocument();
+      expect(await screen.findByLabelText(/nombre/i)).toBeInTheDocument();
       expect(screen.getByLabelText(/ciudad/i)).toBeInTheDocument();
       expect(screen.getByLabelText(/direcci[oó]n/i)).toBeInTheDocument();
       expect(screen.getByLabelText(/tel[eé]fono/i)).toBeInTheDocument();
+
+      await waitFor(() => {
+        expect(sucursalService.listar).toHaveBeenCalledTimes(1);
+      });
     });
 
     it('campos escriben y boton "guardar" gatilla evento', async () => {
