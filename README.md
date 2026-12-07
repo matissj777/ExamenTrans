@@ -3,7 +3,6 @@
 Aplicación SPA desarrollada con **React + Vite** para administrar la flota de AndesDrive mediante su API REST de Spring Boot.
 
 **Proyecto asignado:** AndesDrive (backend en el puerto `8082`).  
-**Integrantes:** Sebastian Trejo, Matias Pinto, Felipe Galdames y Leonard Hernandez.
 
 ---
 
@@ -89,9 +88,15 @@ Los datos de sucursales, conductores, vehículos y arriendos se leen desde la ba
 ---
 
 ## 5. ✅ Checklist Pre-Defensa Oral
-- [ ] El backend AndesDrive corre sin errores y Swagger UI responde en el puerto `8082`.
-- [ ] Los cuatro módulos navegan sin recargar la página.
-- [ ] Se prueba un arriendo válido y se confirma que el vehículo cambia a `ARRENDADO`.
-- [ ] Se intenta arrendar un vehículo ocupado y se muestra la alerta HTTP 400.
-- [ ] `npm.cmd test` finaliza en verde.
-- [ ] El ZIP de entrega excluye `node_modules` e incluye los nombres de los integrantes en este README.
+- [x] El backend AndesDrive corre sin errores y Swagger UI responde en el puerto `8082`.
+- [x] Los cuatro módulos navegan sin recargar la página.
+- [x] Se prueba un arriendo válido y se confirma que el vehículo cambia a `ARRENDADO`.
+- [x] Se intenta arrendar un vehículo ocupado y se muestra la alerta HTTP 400.
+- [x] `npm.cmd test` finaliza en verde.
+
+## Integrantes
+
+- Sebastian Trejo
+- Matias Pinto
+- Felipe Galdames
+- Leonard Hernandez
