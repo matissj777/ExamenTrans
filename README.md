@@ -3,7 +3,7 @@
 Aplicación SPA desarrollada con **React + Vite** para administrar la flota de AndesDrive mediante su API REST de Spring Boot.
 
 **Proyecto asignado:** AndesDrive (backend en el puerto `8082`).  
-**Integrantes:** completar con los nombres completos del equipo antes de entregar.
+**Integrantes:** Sebastian Trejo, Matias Pinto, Felipe Galdames y Leonard Hernandez.
 
 ---
 

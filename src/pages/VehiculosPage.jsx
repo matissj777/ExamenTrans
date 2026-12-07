@@ -109,7 +109,7 @@ export default function VehiculosPage() {
                     <Form.Control
                       name="anio"
                       type="number"
-                      min="1900"
+                      min="2018"
                       max="2100"
                       value={formulario.anio}
                       onChange={cambiarCampo}
@@ -121,7 +121,7 @@ export default function VehiculosPage() {
                     <Form.Control
                       name="tarifaDiaria"
                       type="number"
-                      min="1"
+                      min="10000"
                       step="1"
                       value={formulario.tarifaDiaria}
                       onChange={cambiarCampo}

@@ -40,6 +40,13 @@ describe('VehiculosPage', () => {
     expect(screen.getByText('AndesDrive Aeropuerto SCL')).toBeInTheDocument();
   });
 
+  it('valida el año y la tarifa con los mínimos aceptados por el backend', async () => {
+    render(<VehiculosPage />);
+
+    expect(await screen.findByLabelText('Año')).toHaveAttribute('min', '2018');
+    expect(screen.getByLabelText('Tarifa diaria')).toHaveAttribute('min', '10000');
+  });
+
   it('crea un vehículo enviando la sucursal como relación anidada', async () => {
     const user = userEvent.setup();
     const vehiculo = {
